@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>MTC — Solicitud de Accesos Informáticos (Cuentas de Dominio y Correo)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MTC — Solicitud de Accesos Informáticos (App Funcional y Extendida)</title>
   
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
   
@@ -25,7 +25,11 @@
       --transition-speed: 0.2s;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+    }
 
     body { 
       background: var(--bg-color); 
@@ -35,6 +39,9 @@
       line-height: 1.5;
     }
 
+    /* ==========================================================================
+       CONTENEDOR PRINCIPAL Y CABECERA
+       ========================================================================== */
     .form-container { 
       max-width: 1400px; 
       margin: 0 auto; 
@@ -42,6 +49,7 @@
       border-radius: 20px; 
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); 
       overflow: hidden; 
+      transition: all var(--transition-speed); 
     }
 
     .header-mtc { 
@@ -56,72 +64,369 @@
       gap: 1.5rem; 
     }
 
-    .logo-area { display: flex; align-items: center; gap: 1.2rem; }
-    .logo-icon { background: var(--white); border-radius: 12px; padding: 10px 16px; font-weight: 800; font-size: 1.5rem; color: var(--primary-color); box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-    .title-mtc h2 { font-weight: 500; font-size: 0.95rem; letter-spacing: 0.5px; margin-bottom: 0.3rem; opacity: 0.9; }
-    .title-mtc h1 { font-weight: 700; font-size: 1.6rem; line-height: 1.2; }
-    .fecha { font-weight: 500; font-size: 0.9rem; background: rgba(255,255,255,0.15); padding: 0.5rem 1.2rem; border-radius: 40px; backdrop-filter: blur(5px); }
-
-    .form-content { padding: 2.5rem 2.5rem 1.5rem 2.5rem; }
-    .section { background: var(--white); border-radius: 20px; margin-bottom: 2rem; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
-    .section-title { background: #f9fafc; padding: 1.2rem 1.8rem; border-bottom: 2px solid #e9edf2; border-radius: 20px 20px 0 0; font-weight: 700; font-size: 1.25rem; color: var(--primary-color); display: flex; align-items: center; gap: 0.8rem; }
-    .section-body { padding: 2rem; }
-    .grid-2col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem 2rem; }
-
-    .form-field { display: flex; flex-direction: column; gap: 0.5rem; }
-    .form-field label { font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.3px; color: #2c5282; }
-    .required:after { content: "*"; color: var(--error-color); margin-left: 4px; font-size: 1.1rem; }
-
-    .form-field input[type="text"], .form-field input[type="number"], .form-field select, .form-field textarea { 
-      padding: 0.8rem 1.2rem; border: 1px solid var(--border-color); border-radius: 14px; font-size: 0.95rem; 
-      font-family: 'Inter', sans-serif; transition: all var(--transition-speed); background: #fff; width: 100%;
+    .logo-area { 
+      display: flex; 
+      align-items: center; 
+      gap: 1.2rem; 
     }
-    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 4px rgba(0,68,129,0.15); }
 
-    .radio-group, .checkbox-group-inline { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; margin-top: 0.4rem; padding: 0.5rem 0; }
-    .radio-group label, .checkbox-group-inline label { font-weight: 500; text-transform: none; display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-main); font-size: 0.95rem; }
+    .logo-icon { 
+      background: var(--white); 
+      border-radius: 12px; 
+      padding: 10px 16px; 
+      font-weight: 800; 
+      font-size: 1.5rem; 
+      color: var(--primary-color); 
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
 
-    .systems-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem 1.5rem; margin: 1.5rem 0 1rem; }
-    .system-check { display: flex; align-items: center; gap: 0.8rem; background: #f8fafc; padding: 0.8rem 1rem; border-radius: 12px; border: 1px solid transparent; transition: background var(--transition-speed); }
-    .system-check:hover { background: #f1f5f9; border-color: var(--border-color); }
-    .system-check label { font-weight: 500; font-size: 0.9rem; color: #1e2a3a; cursor: pointer; width: 100%; }
+    .title-mtc h2 { 
+      font-weight: 500; 
+      font-size: 0.95rem; 
+      letter-spacing: 0.5px; 
+      margin-bottom: 0.3rem; 
+      opacity: 0.9; 
+    }
 
-    .badge-note { background: #f1f5f9; padding: 1rem 1.5rem; border-radius: 18px; font-size: 0.85rem; color: #2d3a4b; margin-top: 0.5rem; line-height: 1.6; }
-    .signature-row { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2rem; justify-content: space-between; background: #fafbfc; padding: 2rem; border-radius: 16px; border: 1px dashed var(--border-color); }
-    .sign-field { flex: 1; min-width: 220px; }
-    .sign-field input { text-align: center; border-top: none; border-left: none; border-right: none; border-bottom: 2px solid var(--border-color); border-radius: 0; background: transparent; padding-bottom: 0.5rem; }
-    .attach-area { background: #fefce8; border-left: 4px solid var(--accent-color); padding: 1.2rem; border-radius: 16px; margin-top: 1rem; animation: fadeIn 0.4s ease-out; }
-    .file-label { font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.8rem; }
-    .inline-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.4rem; }
+    .title-mtc h1 { 
+      font-weight: 700; 
+      font-size: 1.6rem; 
+      line-height: 1.2; 
+    }
 
-    .btn-container { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem; }
-    .btn-primary { background: var(--primary-color); color: var(--white); border: none; padding: 1rem 2rem; font-size: 1.1rem; font-weight: 600; border-radius: 40px; cursor: pointer; flex: 2; min-width: 250px; transition: all var(--transition-speed); font-family: 'Inter', sans-serif; box-shadow: 0 4px 10px rgba(0,68,129,0.2); }
-    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,68,129,0.3); }
-    .btn-secondary { background: #e2e8f0; color: var(--text-main); border: none; padding: 1rem 2rem; font-size: 1rem; font-weight: 600; border-radius: 40px; cursor: pointer; flex: 1; min-width: 180px; transition: all var(--transition-speed); }
-    .btn-secondary:hover { background: #cbd5e1; }
-    .spinner { display: none; margin: 1.5rem auto; border: 4px solid #f3f3f3; border-top: 4px solid var(--primary-color); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
-    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .fecha { 
+      font-weight: 500; 
+      font-size: 0.9rem; 
+      background: rgba(255,255,255,0.15); 
+      padding: 0.5rem 1.2rem; 
+      border-radius: 40px; 
+      backdrop-filter: blur(5px);
+    }
 
-    /* Estilo mejorado para preview de cuentas */
+    /* ==========================================================================
+       ESTRUCTURA DEL FORMULARIO Y SECCIONES
+       ========================================================================== */
+    .form-content { 
+      padding: 2.5rem 2.5rem 1.5rem 2.5rem; 
+    }
+
+    .section { 
+      background: var(--white); 
+      border-radius: 20px; 
+      margin-bottom: 2rem; 
+      border: 1px solid #e2e8f0; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02); 
+    }
+
+    .section-title { 
+      background: #f9fafc; 
+      padding: 1.2rem 1.8rem; 
+      border-bottom: 2px solid #e9edf2; 
+      border-radius: 20px 20px 0 0; 
+      font-weight: 700; 
+      font-size: 1.25rem; 
+      color: var(--primary-color); 
+      display: flex; 
+      align-items: center; 
+      gap: 0.8rem; 
+    }
+
+    .section-body { 
+      padding: 2rem; 
+    }
+
+    .grid-2col { 
+      display: grid; 
+      grid-template-columns: repeat(2, 1fr); 
+      gap: 1.5rem 2rem; 
+    }
+
+    /* ==========================================================================
+       CONTROLES DE FORMULARIO (INPUTS, SELECTS, TEXTAREAS)
+       ========================================================================== */
+    .form-field { 
+      display: flex; 
+      flex-direction: column; 
+      gap: 0.5rem; 
+    }
+
+    .form-field label { 
+      font-weight: 600; 
+      font-size: 0.85rem; 
+      text-transform: uppercase; 
+      letter-spacing: 0.3px; 
+      color: #2c5282; 
+    }
+
+    .required:after { 
+      content: "*"; 
+      color: var(--error-color); 
+      margin-left: 4px; 
+      font-size: 1.1rem;
+    }
+
+    .form-field input[type="text"], 
+    .form-field input[type="number"], 
+    .form-field select, 
+    .form-field textarea { 
+      padding: 0.8rem 1.2rem; 
+      border: 1px solid var(--border-color); 
+      border-radius: 14px; 
+      font-size: 0.95rem; 
+      font-family: 'Inter', sans-serif; 
+      transition: all var(--transition-speed); 
+      background: #fff; 
+      width: 100%;
+    }
+
+    .form-field input:focus, 
+    .form-field select:focus, 
+    .form-field textarea:focus { 
+      outline: none; 
+      border-color: var(--primary-color); 
+      box-shadow: 0 0 0 4px rgba(0,68,129,0.15); 
+    }
+
+    /* ==========================================================================
+       RADIOS, CHECKBOXES Y GRUPOS
+       ========================================================================== */
+    .radio-group, .checkbox-group-inline { 
+      display: flex; 
+      flex-wrap: wrap; 
+      gap: 1.5rem; 
+      align-items: center; 
+      margin-top: 0.4rem; 
+      padding: 0.5rem 0;
+    }
+
+    .radio-group label, .checkbox-group-inline label { 
+      font-weight: 500; 
+      text-transform: none; 
+      display: inline-flex; 
+      align-items: center; 
+      gap: 0.5rem; 
+      cursor: pointer; 
+      color: var(--text-main); 
+      font-size: 0.95rem;
+    }
+
+    .systems-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+      gap: 1rem 1.5rem; 
+      margin: 1.5rem 0 1rem; 
+    }
+
+    .system-check { 
+      display: flex; 
+      align-items: center; 
+      gap: 0.8rem; 
+      background: #f8fafc; 
+      padding: 0.8rem 1rem; 
+      border-radius: 12px; 
+      border: 1px solid transparent;
+      transition: background var(--transition-speed);
+    }
+    
+    .system-check:hover {
+      background: #f1f5f9;
+      border-color: var(--border-color);
+    }
+
+    .system-check label { 
+      font-weight: 500; 
+      font-size: 0.9rem; 
+      color: #1e2a3a; 
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       COMPONENTES ADICIONALES (NOTAS, FIRMAS, ADJUNTOS)
+       ========================================================================== */
+    .badge-note { 
+      background: #f1f5f9; 
+      padding: 1rem 1.5rem; 
+      border-radius: 18px; 
+      font-size: 0.85rem; 
+      color: #2d3a4b; 
+      margin-top: 0.5rem; 
+      line-height: 1.6;
+    }
+
+    .signature-row { 
+      display: flex; 
+      flex-wrap: wrap; 
+      gap: 2rem; 
+      margin-top: 2rem; 
+      justify-content: space-between; 
+      background: #fafbfc;
+      padding: 2rem;
+      border-radius: 16px;
+      border: 1px dashed var(--border-color);
+    }
+
+    .sign-field { 
+      flex: 1; 
+      min-width: 220px; 
+    }
+    
+    .sign-field input {
+      text-align: center;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      border-bottom: 2px solid var(--border-color);
+      border-radius: 0;
+      background: transparent;
+      padding-bottom: 0.5rem;
+    }
+    
+    .sign-field input:focus {
+      box-shadow: none;
+      border-bottom-color: var(--primary-color);
+    }
+
+    .attach-area { 
+      background: #fefce8; 
+      border-left: 4px solid var(--accent-color); 
+      padding: 1.2rem; 
+      border-radius: 16px; 
+      margin-top: 1rem; 
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .file-label { 
+      font-weight: 600; 
+      font-size: 0.9rem; 
+      display: flex; 
+      align-items: center; 
+      gap: 0.5rem; 
+      margin-bottom: 0.8rem;
+    }
+
+    .inline-hint { 
+      font-size: 0.75rem; 
+      color: var(--text-muted); 
+      margin-top: 0.4rem; 
+    }
+
+    /* ==========================================================================
+       BOTONES Y ESTADOS DE CARGA
+       ========================================================================== */
+    .btn-container {
+      display: flex; 
+      gap: 1.5rem; 
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .btn-primary { 
+      background: var(--primary-color); 
+      color: var(--white); 
+      border: none; 
+      padding: 1rem 2rem; 
+      font-size: 1.1rem; 
+      font-weight: 600; 
+      border-radius: 40px; 
+      cursor: pointer; 
+      flex: 2;
+      min-width: 250px;
+      transition: all var(--transition-speed); 
+      font-family: 'Inter', sans-serif; 
+      box-shadow: 0 4px 10px rgba(0,68,129,0.2); 
+    }
+
+    .btn-primary:hover { 
+      background: var(--primary-hover); 
+      transform: translateY(-2px); 
+      box-shadow: 0 6px 15px rgba(0,68,129,0.3);
+    }
+
+    .btn-secondary { 
+      background: #e2e8f0; 
+      color: var(--text-main); 
+      border: none; 
+      padding: 1rem 2rem; 
+      font-size: 1rem; 
+      font-weight: 600; 
+      border-radius: 40px; 
+      cursor: pointer; 
+      flex: 1;
+      min-width: 180px;
+      transition: all var(--transition-speed); 
+      font-family: 'Inter', sans-serif; 
+    }
+
+    .btn-secondary:hover { 
+      background: #cbd5e1; 
+    }
+
+    .spinner { 
+      display: none; 
+      margin: 1.5rem auto; 
+      border: 4px solid #f3f3f3; 
+      border-top: 4px solid var(--primary-color); 
+      border-radius: 50%; 
+      width: 40px; 
+      height: 40px; 
+      animation: spin 1s linear infinite; 
+    }
+
+    @keyframes spin { 
+      0% { transform: rotate(0deg); } 
+      100% { transform: rotate(360deg); } 
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       VISTA PREVIA DE CUENTAS GENERADAS
+       ========================================================================== */
     .cuentas-preview { 
-      background: linear-gradient(135deg, #eef4ff 0%, #e6edfc 100%);
-      border-radius: 24px; 
-      padding: 1.8rem; 
+      background: #f0f4ff; 
+      border-radius: 16px; 
+      padding: 1.5rem; 
       margin-top: 2rem; 
       font-size: 0.95rem; 
       display: none; 
-      border-left: 6px solid var(--primary-color);
+      border-left: 5px solid var(--primary-color);
       animation: fadeIn 0.5s ease-out;
-      box-shadow: 0 8px 20px rgba(0,68,129,0.1);
     }
-    .cuentas-preview h4 { color: var(--primary-color); margin-bottom: 1.2rem; font-size: 1.25rem; border-left: 3px solid var(--accent-color); padding-left: 12px; }
-    .credencial-card { background: var(--white); border-radius: 20px; padding: 1.5rem; margin: 1rem 0; box-shadow: 0 2px 10px rgba(0,0,0,0.03); border: 1px solid #dce5f5; }
-    .credencial-card p { margin: 0.7rem 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; font-size: 1rem; }
-    .credencial-card strong { min-width: 210px; color: #0b2b44; font-weight: 700; }
-    .badge-pwd { background: #f1f3f9; font-family: 'Courier New', monospace; font-size: 1rem; padding: 0.2rem 1rem; border-radius: 30px; letter-spacing: 0.5px; font-weight: 700; color: #004481; }
-    .cuenta-item { background: #ffffffd9; padding: 0.7rem 1.2rem; margin: 0.5rem 0; border-radius: 14px; border: 1px solid #cdddf7; font-family: 'Courier New', monospace; font-size: 1rem; font-weight: 500; color: #0f172a; }
-    footer { background: #f9fafc; padding: 1.5rem; text-align: center; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid #e2edf7; line-height: 1.6; }
+
+    .cuentas-preview h4 {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .cuenta-item { 
+      background: var(--white); 
+      padding: 0.8rem 1.2rem; 
+      margin: 0.5rem 0; 
+      border-radius: 10px; 
+      border: 1px solid #d4e0f7; 
+      font-family: 'Courier New', monospace; 
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    /* ==========================================================================
+       PIE DE PÁGINA Y RESPONSIVE
+       ========================================================================== */
+    footer { 
+      background: #f9fafc; 
+      padding: 1.5rem; 
+      text-align: center; 
+      font-size: 0.8rem; 
+      color: var(--text-muted); 
+      border-top: 1px solid #e2edf7; 
+      line-height: 1.6;
+    }
 
     @media (max-width: 850px) { 
       .grid-2col { grid-template-columns: 1fr; } 
@@ -130,7 +435,6 @@
       .header-mtc { flex-direction: column; text-align: center; }
       .logo-area { flex-direction: column; }
       .signature-row { flex-direction: column; gap: 1.5rem; }
-      .credencial-card strong { min-width: 180px; }
     }
   </style>
 </head>
@@ -155,30 +459,111 @@
         <div class="section-title">📋 Datos del Usuario</div>
         <div class="section-body">
           <div class="grid-2col">
-            <div class="form-field"><label class="required" for="nombres">Nombre(s)</label><input type="text" id="nombres" placeholder="Ej: Edgar" required></div>
-            <div class="form-field"><label class="required" for="apellidos">Apellidos</label><input type="text" id="apellidos" placeholder="Ej: Carhuachin" required></div>
-            <div class="form-field"><label class="required" for="dni">Número de DNI / CE</label><input type="text" id="dni" placeholder="8 dígitos" required pattern="[0-9]{8,12}" title="Ingrese un documento válido"></div>
-            <div class="form-field"><label for="telefono">Teléfono de contacto</label><input type="text" id="telefono" placeholder="Ej: 987654321" pattern="[0-9]{9}"></div>
-            <div class="form-field"><label class="required" for="direccionGeneral">Dirección General / Órgano de Línea</label><select id="direccionGeneral" required><option value="" disabled selected>-- Seleccione una Dirección General --</option></select></div>
-            <div class="form-field"><label class="required" for="oficinaEspecifica">Oficina / Dirección específica</label><select id="oficinaEspecifica" required><option value="" disabled selected>-- Primero seleccione una DG --</option></select></div>
-            <div class="form-field"><label for="piso">Piso / Ala / Sede</label><input type="text" id="piso" placeholder="Ej: Piso 4, Ala Norte"></div>
-            <div class="form-field"><label class="required" for="cargo">Cargo que ocupa</label><input type="text" id="cargo" placeholder="Ej: Analista de Sistemas" required></div>
-            <div class="form-field"><label for="anexo">Anexo de referencia</label><input type="text" id="anexo" placeholder="Ej: 4580"></div>
-            <div class="form-field"><label class="required">Condición laboral</label><div class="radio-group" id="condicionGrupo"><label><input type="radio" name="condicion" value="Nombrado" required> Nombrado</label><label><input type="radio" name="condicion" value="CAS"> CAS</label><label><input type="radio" name="condicion" value="Tercero"> Tercero (Adjuntar O.S.)</label><label><input type="radio" name="condicion" value="Practicante"> Practicante</label></div><div id="adjuntoOSContainer" style="display: none;"></div></div>
-            <div class="form-field"><label class="required" for="fechaInicio">Fecha de Inicio (DD/MM/AAAA)</label><input type="date" id="fechaInicio" required></div>
-            <div class="form-field"><label class="required" for="diasVigencia">Días de vigencia solicitados</label><input type="number" id="diasVigencia" placeholder="Ej: 365 (Máx 1000)" required min="1" max="1000"></div>
+            <div class="form-field">
+              <label class="required" for="nombres">Nombre(s)</label>
+              <input type="text" id="nombres" placeholder="Ej: Carlos Alberto" required>
+            </div>
+            
+            <div class="form-field">
+              <label class="required" for="apellidos">Apellidos</label>
+              <input type="text" id="apellidos" placeholder="Ej: Quispe Rojas" required>
+            </div>
+            
+            <div class="form-field">
+              <label class="required" for="dni">Número de DNI / CE</label>
+              <input type="text" id="dni" placeholder="Ingrese sus 8 dígitos" required pattern="[0-9]{8,12}" title="Ingrese un documento válido">
+            </div>
+
+            <div class="form-field">
+              <label for="telefono">Teléfono de contacto</label>
+              <input type="text" id="telefono" placeholder="Ej: 987654321" pattern="[0-9]{9}">
+            </div>
+            
+            <div class="form-field">
+              <label class="required" for="direccionGeneral">Dirección General / Órgano de Línea</label>
+              <select id="direccionGeneral" required>
+                <option value="" disabled selected>-- Seleccione una Dirección General --</option>
+              </select>
+            </div>
+            
+            <div class="form-field">
+              <label class="required" for="oficinaEspecifica">Oficina / Dirección específica</label>
+              <select id="oficinaEspecifica" required>
+                <option value="" disabled selected>-- Primero seleccione una DG --</option>
+              </select>
+            </div>
+            
+            <div class="form-field">
+              <label for="piso">Piso / Ala / Sede</label>
+              <input type="text" id="piso" placeholder="Ej: Piso 4, Ala Norte, Sede Central">
+            </div>
+            
+            <div class="form-field">
+              <label class="required" for="cargo">Cargo que ocupa</label>
+              <input type="text" id="cargo" placeholder="Ej: Analista de Sistemas Senior" required>
+            </div>
+            
+            <div class="form-field">
+              <label for="anexo">Anexo de referencia</label>
+              <input type="text" id="anexo" placeholder="Ej: 4580">
+            </div>
+            
+            <div class="form-field">
+              <label class="required">Condición laboral</label>
+              <div class="radio-group" id="condicionGrupo">
+                <label><input type="radio" name="condicion" value="Nombrado" required> Nombrado</label>
+                <label><input type="radio" name="condicion" value="CAS"> CAS</label>
+                <label><input type="radio" name="condicion" value="Tercero"> Tercero (Adjuntar O.S.)</label>
+                <label><input type="radio" name="condicion" value="Practicante"> Practicante</label>
+              </div>
+              <div id="adjuntoOSContainer" style="display: none;"></div>
+            </div>
+            
+            <div class="form-field">
+              <label class="required" for="fechaInicio">Fecha de Inicio (DD/MM/AAAA)</label>
+              <input type="date" id="fechaInicio" required>
+            </div>
+            
+            <div class="form-field">
+              <label class="required" for="diasVigencia">Días de vigencia solicitados</label>
+              <input type="number" id="diasVigencia" placeholder="Ej: 365 (Máx 365 para terceros)" required min="1" max="1000">
+            </div>
           </div>
-          <div id="cuentasPreview" class="cuentas-preview"></div>
+
+          <div id="cuentasPreview" class="cuentas-preview">
+            <h4>🔐 Cuentas generadas y Credenciales Temporales</h4>
+          </div>
         </div>
       </div>
 
       <div class="section">
         <div class="section-title">🔄 Tipo de Solicitud y Accesos</div>
         <div class="section-body">
-          <div class="radio-group" style="gap: 3rem; margin-bottom: 2rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1.5rem;"><label><input type="radio" name="tipoAcceso" value="Creación" required> 🟢 Creación de cuenta nueva</label><label><input type="radio" name="tipoAcceso" value="Modificación"> 🟡 Modificación de perfil</label><label><input type="radio" name="tipoAcceso" value="Baja"> 🔴 Dar de Baja</label></div>
+          <div class="radio-group" style="gap: 3rem; margin-bottom: 2rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1.5rem;">
+            <label><input type="radio" name="tipoAcceso" value="Creación" required> 🟢 Creación de cuenta nueva</label>
+            <label><input type="radio" name="tipoAcceso" value="Modificación"> 🟡 Modificación de perfil</label>
+            <label><input type="radio" name="tipoAcceso" value="Baja"> 🔴 Dar de Baja</label>
+          </div>
+
           <div class="grid-2col">
-            <div class="form-field"><label class="required">¿Requiere Correo Electrónico Institucional?</label><div class="radio-group"><label><input type="radio" name="correo" value="Si" required> Sí (@mtc.gob.pe)</label><label><input type="radio" name="correo" value="No"> No</label></div></div>
-            <div class="form-field"><label class="required">Nivel de Acceso a Internet</label><div class="radio-group"><label><input type="radio" name="internet" value="Nivel 1" required> Nivel 1</label><label><input type="radio" name="internet" value="Nivel 2"> Nivel 2</label><label><input type="radio" name="internet" value="Nivel 3"> Nivel 3</label><label><input type="radio" name="internet" value="Nivel 4"> Nivel 4</label></div><div class="inline-hint">Nota: Nivel 1 (Sin restricciones) requiere memorándum aprobado por la Dirección de OTI.</div></div>
+            <div class="form-field">
+              <label class="required">¿Requiere Correo Electrónico Institucional?</label>
+              <div class="radio-group">
+                <label><input type="radio" name="correo" value="Si" required> Sí (@mtc.gob.pe)</label>
+                <label><input type="radio" name="correo" value="No"> No</label>
+              </div>
+            </div>
+            
+            <div class="form-field">
+              <label class="required">Nivel de Acceso a Internet</label>
+              <div class="radio-group">
+                <label><input type="radio" name="internet" value="Nivel 1" required> Nivel 1</label>
+                <label><input type="radio" name="internet" value="Nivel 2"> Nivel 2</label>
+                <label><input type="radio" name="internet" value="Nivel 3"> Nivel 3</label>
+                <label><input type="radio" name="internet" value="Nivel 4"> Nivel 4</label>
+              </div>
+              <div class="inline-hint">Nota: Nivel 1 (Sin restricciones) requiere memorándum aprobado por la Dirección de OTI.</div>
+            </div>
           </div>
         </div>
       </div>
@@ -187,191 +572,379 @@
         <div class="section-title">📌 Selección de Sistemas de Información / Aplicativos</div>
         <div class="section-body">
           <p style="font-size: 0.9rem; color: #5e6f8d; margin-bottom: 1rem;">Marque las casillas de los sistemas a los que requiere acceso de acuerdo a sus funciones:</p>
-          <div class="systems-grid" id="sistemasGrid"></div>
-          <div class="grid-2col" style="margin-top: 1.5rem;"><div class="form-field"><label for="otrosSistemas">Otros sistemas (no listados arriba)</label><input type="text" id="otrosSistemas" placeholder="Especifique el nombre del sistema..."></div><div class="form-field"><label for="perfilSistemas">📝 Indicar el TIPO DE PERFIL para cada sistema marcado</label><textarea id="perfilSistemas" rows="3" placeholder="Ej: SID – Perfil Jefe de Área / SIGA – Solo Consulta..."></textarea></div></div>
+          
+          <div class="systems-grid" id="sistemasGrid">
+            </div>
+          
+          <div class="grid-2col" style="margin-top: 1.5rem;">
+            <div class="form-field">
+              <label for="otrosSistemas">Otros sistemas (no listados arriba)</label>
+              <input type="text" id="otrosSistemas" placeholder="Especifique el nombre del sistema...">
+            </div>
+            
+            <div class="form-field">
+              <label for="perfilSistemas">📝 Indicar el TIPO DE PERFIL para cada sistema marcado</label>
+              <textarea id="perfilSistemas" rows="3" placeholder="Ej: SID – Perfil Jefe de Área / SIGA – Solo Consulta y Reportes..."></textarea>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="section">
         <div class="section-title">🛠️ Observaciones y Permisos Especiales</div>
-        <div class="section-body"><div class="form-field"><label for="observaciones">Justificación de permisos adicionales (Acceso VPN / Puertos USB, etc.)</label><textarea id="observaciones" rows="3" placeholder="Ej: Solicito acceso remoto vía VPN..."></textarea></div></div>
+        <div class="section-body">
+          <div class="form-field">
+            <label for="observaciones">Justificación de permisos adicionales (Acceso VPN / Puertos USB, etc.)</label>
+            <textarea id="observaciones" rows="3" placeholder="Ej: Solicito acceso remoto vía VPN por motivos de teletrabajo los días viernes. Solicito habilitación de puertos USB para firma digital externa..."></textarea>
+          </div>
+        </div>
       </div>
 
       <div class="section">
         <div class="section-title">✍️ Declaración Jurada y Autorización</div>
         <div class="section-body">
-          <div class="badge-note"><strong>📜 Compromiso de Uso y Confidencialidad:</strong><br><br>• Como usuario del MTC, protegeré la información bajo la Ley de Protección de Datos Personales. Mis credenciales son personales e intransferibles.</div>
-          <div class="form-field" style="margin-top: 1.5rem;"><label style="font-size: 1.05rem;"><input type="checkbox" id="aceptoCompromiso" required style="width: 20px; height: 20px; margin-right: 10px;"> He leído y acepto el compromiso descrito, asumiendo total responsabilidad legal.</label></div>
-          <div class="signature-row"><div class="sign-field"><label for="firmaUsuario">Firma del Usuario Solicitante</label><input type="text" id="firmaUsuario" placeholder="Nombre completo o código de firma digital"></div><div class="sign-field"><label for="firmaCoord">V°B° Coordinador Administrativo</label><input type="text" id="firmaCoord" placeholder="Nombre y Sello"></div><div class="sign-field"><label for="firmaDirector">V°B° Director Superior Inmediato</label><input type="text" id="firmaDirector" placeholder="Nombre y Sello"></div></div>
+          <div class="badge-note" style="background:#eef2ff;">
+            <strong>📜 Compromiso de Uso y Confidencialidad:</strong><br><br>
+            • Como usuario de los servicios y recursos informáticos del MTC, entiendo que tendré acceso a información de la institución y de los ciudadanos, la cual me comprometo a proteger y resguardar cumpliendo la Ley de Protección de Datos Personales.<br>
+            • Toda la información a la que tengo acceso y/o desarrollo dentro de mis funciones es propiedad del MTC.<br>
+            • Comprendo que mis credenciales son personales e intransferibles. Soy el único responsable de todas las acciones y transacciones informáticas realizadas desde mi usuario asignado. No compartiré mi contraseña bajo ninguna circunstancia.
+          </div>
+          
+          <div class="form-field" style="margin-top: 1.5rem;">
+            <label style="font-size: 1.05rem; color: #0f172a;">
+              <input type="checkbox" id="aceptoCompromiso" required style="width: 20px; height: 20px; margin-right: 10px; vertical-align: middle;"> 
+              He leído y acepto el compromiso descrito, asumiendo total responsabilidad legal y administrativa.
+            </label>
+          </div>
+          
+          <div class="signature-row">
+            <div class="sign-field">
+              <label for="firmaUsuario">Firma del Usuario Solicitante</label>
+              <input type="text" id="firmaUsuario" placeholder="Nombre completo o código de firma digital">
+            </div>
+            <div class="sign-field">
+              <label for="firmaCoord">V°B° Coordinador Administrativo</label>
+              <input type="text" id="firmaCoord" placeholder="Nombre y Sello">
+            </div>
+            <div class="sign-field">
+              <label for="firmaDirector">V°B° Director Superior Inmediato</label>
+              <input type="text" id="firmaDirector" placeholder="Nombre y Sello">
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="btn-container">
-        <button type="button" id="btnGenerarCuentas" class="btn-primary">📄 Validar, Generar Cuentas (Dominio + Correo)</button>
+        <button type="button" id="btnGenerarCuentas" class="btn-primary">📄 Validar, Generar Cuentas y Procesar Solicitud</button>
         <button type="button" id="btnLimpiar" class="btn-secondary">🗑️ Limpiar Todo</button>
       </div>
+      
       <div class="spinner" id="spinnerForm"></div>
-      <div id="statusMessage" style="text-align:center; margin-top: 1rem; font-size:1rem; font-weight: 500;"></div>
+      <div id="statusMessage" style="text-align:center; margin-top: 1rem; font-size:1.1rem; font-weight: 600;"></div>
+      
     </form>
   </div>
-  <footer>* Para condición "Tercero" es obligatorio adjuntar Orden de Servicio.<br>** Las credenciales generadas son para acceso a dominio Active Directory y Correo Institucional @mtc.gob.pe.</footer>
+
+  <footer>
+    * Los niveles de acceso a internet están regulados según la Directiva de Seguridad de la Información del MTC.<br>
+    ** Si su condición laboral es "Tercero", es estrictamente obligatorio adjuntar el archivo PDF escaneado de su Orden de Servicio vigente.<br>
+    © 2026 Ministerio de Transportes y Comunicaciones - Oficina General de Tecnologías de la Información (OGTI).
+  </footer>
 </div>
 
 <script>
-  // ORGANIGRAMA EXTENDIDO
+  // 1. Datos simulados extendidos: Organigrama del MTC
   const organigrama = {
-    "DESPACHO MINISTERIAL": ["Gabinete de Asesores", "OCI", "PP", "CCT"],
-    "SECRETARÍA GENERAL": ["OCII", "ODNGR", "OACGD", "OILCCO"],
-    "OGA - Oficina General de Administración": ["OFIN", "OCEC", "OPAT", "OABAS"],
-    "OGRH - Oficina General de Gestión de Recursos Humanos": ["OAREH", "OGTH", "Bienestar Social"],
-    "OGTI - Oficina General de Tecnología de la Información": ["ODTD", "OITSI", "Mesa de Ayuda y Soporte Técnico"],
-    "OGPP - Oficina General de Planeamiento y Presupuesto": ["OPLACT", "OPRE", "OINV", "Cooperación Técnica Internacional"],
-    "VICEMINISTERIO DE TRANSPORTES (VMT)": ["DGPRTM", "DGAC", "DGPPT", "DGAT", "PROVIAS NACIONAL", "PROVIAS DESCENTRALIZADO", "SUTRAN"],
-    "VICEMINISTERIO DE COMUNICACIONES (VMC)": ["DGPRC", "DGPPC", "DGFC", "DGAT", "PRONATEL"]
+    "DESPACHO MINISTERIAL": [
+      "Gabinete de Asesores",
+      "OCI - Órgano de Control Institucional",
+      "PP - Procuraduría Pública",
+      "CCT - Comisión Consultiva de Transportes"
+    ],
+    "SECRETARÍA GENERAL": [
+      "OCII - Oficina de Comunicaciones e Imagen Institucional",
+      "ODNGR - Oficina de Defensa Nacional y Gestión del Riesgo",
+      "OACGD - Oficina de Atención al Ciudadano y Gestión Documental",
+      "OILCCO - Oficina de Integridad y Lucha Contra la Corrupción"
+    ],
+    "OGA - Oficina General de Administración": [
+      "OFIN - Oficina de Finanzas",
+      "OCEC - Oficina de Cobranza y Ejecución Coactiva",
+      "OPAT - Oficina de Control Patrimonial",
+      "OABAS - Oficina de Abastecimiento"
+    ],
+    "OGRH - Oficina General de Gestión de Recursos Humanos": [
+      "OAREH - Oficina de Administración de Recursos Humanos",
+      "OGTH - Oficina de Gestión del Talento Humano",
+      "Bienestar Social"
+    ],
+    "OGTI - Oficina General de Tecnología de la Información": [
+      "ODTD - Oficina de Desarrollo Tecnológico y Digitalización",
+      "OITSI - Oficina de Infraestructura y Seguridad Informática",
+      "Mesa de Ayuda y Soporte Técnico"
+    ],
+    "OGPP - Oficina General de Planeamiento y Presupuesto": [
+      "OPLACT - Oficina de Planeamiento",
+      "OPRE - Oficina de Presupuesto",
+      "OINV - Oficina de Inversiones",
+      "Cooperación Técnica Internacional"
+    ],
+    "VICEMINISTERIO DE TRANSPORTES (VMT)": [
+      "DGPRTM - Dirección Gral. de Políticas y Regulación en Transporte Multimodal",
+      "DGAC - Dirección General de Aeronáutica Civil",
+      "DGPPT - Dirección Gral. de Programas y Proyectos de Transportes",
+      "DGAT - Dirección General de Autorizaciones en Transportes",
+      "PROVIAS NACIONAL",
+      "PROVIAS DESCENTRALIZADO",
+      "SUTRAN"
+    ],
+    "VICEMINISTERIO DE COMUNICACIONES (VMC)": [
+      "DGPRC - Dirección Gral. de Políticas y Regulación en Comunicaciones",
+      "DGPPC - Dirección Gral. de Programas y Proyectos en Comunicaciones",
+      "DGFC - Dirección General de Fiscalizaciones y Control",
+      "DGAT - Dirección General de Autorizaciones en Telecomunicaciones",
+      "PRONATEL - Programa Nacional de Telecomunicaciones"
+    ]
   };
-  
+
+  // 2. Datos simulados extendidos: Lista de Sistemas Informáticos
   const sistemasList = [
-    "1. SID - Sistema de Trámite Documentario", "2. STD - Sistema de Trámite Digital", "3. Registro de Visitas", "4. SIGA", "5. SIAF", 
-    "6. Exámenes Aéreos", "7. Estadística Tráfico Aéreo", "8. Parque Aéreo MTC", "9. PORTAL WEB", "10. IGACC", "11. POI", 
-    "12. RENAT", "13. SINARET", "14. SNC", "15. SNS", "16. ELLIPSE - Consultas", "17. ELLIPSE - MGSP", "18. ELLIPSE - MSP", 
-    "19. ELLIPSE - SPU", "20. Sistema Integrado DGTA", "21. SPIJ", "22. Control Legajos (RRHH)", "23. Consultas PIDE", 
-    "24. TUPA Digital", "25. Casillas Electrónicas", "26. MAC", "27. Papeletas Integración PNP", "28. Otro (Especificar abajo)"
+    "1. SID - Sistema de Trámite Documentario",
+    "2. STD - Sistema de Trámite Digital",
+    "3. Registro de Visitas Institucionales",
+    "4. SIGA - Sistema Integrado de Gestión Administrativa",
+    "5. SIAF - Sistema Integrado de Administración Financiera",
+    "6. Exámenes Aéreos",
+    "7. Estadística Tráfico Aéreo",
+    "8. Parque Aéreo MTC",
+    "9. PORTAL WEB (Intranet / Extranet)",
+    "10. IGACC - Inspectoría General",
+    "11. POI - Plan Operativo Institucional",
+    "12. RENAT - Registro Nacional de Transporte",
+    "13. SINARET - Sistema Nacional de Registros de Transporte",
+    "14. SNC - Sistema Nacional de Conductores",
+    "15. SNS - Sistema Nacional de Sanciones",
+    "16. ELLIPSE - Módulo de Consultas",
+    "17. ELLIPSE - Módulo MGSP",
+    "18. ELLIPSE - Módulo MSP",
+    "19. ELLIPSE - Módulo SPU",
+    "20. Sistema Integrado DGTA",
+    "21. SPIJ - Sistema Peruano de Información Jurídica",
+    "22. Sistema de Control de Legajos (RRHH)",
+    "23. Consultas PIDE (Plataforma Interoperabilidad)",
+    "24. TUPA Digital",
+    "25. Sistema de Casillas Electrónicas",
+    "26. Módulo de Atención al Ciudadano (MAC)",
+    "27. Sistema de Papeletas (Integración PNP)",
+    "28. Otro (Especificar abajo)"
   ];
-  
+
+  // 3. Inicialización de la interfaz
   document.addEventListener('DOMContentLoaded', () => {
+    // Configurar fecha actual en la cabecera
     const fechaOpciones = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
     document.getElementById('fechaActual').innerText = new Date().toLocaleDateString('es-PE', fechaOpciones);
+    
+    // Poblar el select de Direcciones Generales
     const dgSelect = document.getElementById('direccionGeneral');
-    Object.keys(organigrama).forEach(dg => { let opt = document.createElement('option'); opt.value = opt.textContent = dg; dgSelect.appendChild(opt); });
+    Object.keys(organigrama).forEach(dg => {
+      const opt = document.createElement('option');
+      opt.value = opt.textContent = dg;
+      dgSelect.appendChild(opt);
+    });
+
+    // Poblar dinámicamente la cuadrícula de Sistemas
     const grid = document.getElementById('sistemasGrid');
-    sistemasList.forEach((sistema, idx) => { 
-      let div = document.createElement('div'); div.className = 'system-check';
-      let cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = 'sys_'+idx; cb.value = sistema; cb.name = 'sistemas_solicitados';
-      let label = document.createElement('label'); label.htmlFor = 'sys_'+idx; label.innerText = sistema;
-      div.appendChild(cb); div.appendChild(label); grid.appendChild(div);
+    sistemasList.forEach((sistemaNombre, index) => {
+      const div = document.createElement('div');
+      div.className = 'system-check';
+      
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.id = 'sys_' + index;
+      cb.value = sistemaNombre;
+      cb.name = 'sistemas_solicitados';
+      
+      const label = document.createElement('label');
+      label.htmlFor = 'sys_' + index;
+      label.innerText = sistemaNombre;
+      
+      div.appendChild(cb);
+      div.appendChild(label);
+      grid.appendChild(div);
     });
   });
+
+  // 4. Eventos dinámicos del formulario
   
+  // Cascada: Cuando cambia la Dirección General, actualizar las oficinas
   document.getElementById('direccionGeneral').addEventListener('change', (e) => {
     const oficinaSelect = document.getElementById('oficinaEspecifica');
     oficinaSelect.innerHTML = '<option value="" disabled selected>-- Seleccione una Oficina --</option>';
-    (organigrama[e.target.value] || []).forEach(of => { let opt = document.createElement('option'); opt.value = opt.textContent = of; oficinaSelect.appendChild(opt); });
+    
+    const oficinas = organigrama[e.target.value] || [];
+    oficinas.forEach(oficina => {
+      const opt = document.createElement('option');
+      opt.value = opt.textContent = oficina;
+      oficinaSelect.appendChild(opt);
+    });
   });
-  
+
+  // Mostrar el adjunto solo si la condición laboral es "Tercero"
   document.querySelectorAll('input[name="condicion"]').forEach(radio => {
     radio.addEventListener('change', () => {
       const cont = document.getElementById('adjuntoOSContainer');
-      if (radio.value === 'Tercero' && radio.checked) { cont.style.display = 'block'; cont.innerHTML = `<div class="attach-area"><div class="file-label">📎 Adjuntar Orden de Servicio Vigente (PDF) <span style="color:red;">*Obligatorio</span></div><input type="file" id="ordenServicioPDF" accept="application/pdf" required style="width:100%;"><div class="inline-hint">PDF máximo 10 MB.</div></div>`; }
-      else { cont.style.display = 'none'; cont.innerHTML = ''; }
+      if (radio.value === 'Tercero' && radio.checked) {
+        cont.style.display = 'block';
+        cont.innerHTML = `
+          <div class="attach-area">
+            <div class="file-label">
+              📎 Adjuntar Orden de Servicio Vigente (PDF) <span style="color:red; margin-left:5px;">*Obligatorio</span>
+            </div>
+            <input type="file" id="ordenServicioPDF" accept="application/pdf" required style="width: 100%; padding: 10px; background: white; border-radius: 8px; border: 1px dashed #cbd5e1;">
+            <div class="inline-hint">Por seguridad, solo se admiten archivos PDF. Tamaño máximo permitido: 10 MB.</div>
+          </div>
+        `;
+      } else {
+        cont.style.display = 'none';
+        cont.innerHTML = '';
+      }
     });
   });
-  
-  // función de limpieza de acentos
-  const cleanString = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  
+
+  // 5. Lógica principal: Procesar la solicitud simulando un servidor Backend
   document.getElementById('btnGenerarCuentas').addEventListener('click', async () => {
+    // Recopilar datos clave para validación
     const nombres = document.getElementById('nombres').value.trim();
     const apellidos = document.getElementById('apellidos').value.trim();
     const dni = document.getElementById('dni').value.trim();
     const dg = document.getElementById('direccionGeneral').value;
     const oficina = document.getElementById('oficinaEspecifica').value;
     const cargo = document.getElementById('cargo').value.trim();
-    const fechaInicio = document.getElementById('fechaInicio').value;
+    const fechaInicio = document.getElementById('fechaInicio').value; // Formato YYYY-MM-DD nativo
     const diasVigencia = parseInt(document.getElementById('diasVigencia').value, 10);
     const tipoAcceso = document.querySelector('input[name="tipoAcceso"]:checked');
     const compromiso = document.getElementById('aceptoCompromiso').checked;
+
     const statusMsg = document.getElementById('statusMessage');
     
+    // --- VALIDACIONES FRONTEND ---
     if (!nombres || !apellidos || !dni || !dg || !oficina || !cargo || !fechaInicio || !diasVigencia || !tipoAcceso) {
-      statusMsg.innerText = '⚠️ Error: Complete todos los campos obligatorios (*).'; statusMsg.style.color = 'var(--error-color)'; return;
+      statusMsg.innerText = '⚠️ Error: Debe completar todos los campos marcados con asterisco rojo (*).';
+      statusMsg.style.color = 'var(--error-color)';
+      return;
     }
-    if (!/^\d{8,12}$/.test(dni)) { statusMsg.innerText = '⚠️ DNI/CE inválido (8-12 dígitos).'; statusMsg.style.color = 'var(--error-color)'; return; }
-    if (diasVigencia < 1 || diasVigencia > 1000) { statusMsg.innerText = '⚠️ Días de vigencia incorrectos.'; statusMsg.style.color = 'var(--error-color)'; return; }
-    if (!compromiso) { statusMsg.innerText = '⚠️ Debe aceptar el compromiso de uso.'; statusMsg.style.color = 'var(--error-color)'; return; }
-    if (document.querySelector('input[name="condicion"]:checked')?.value === 'Tercero' && !document.getElementById('ordenServicioPDF')?.files?.length) {
-      statusMsg.innerText = '⚠️ Para condición Tercero es obligatorio adjutar Orden de Servicio.'; statusMsg.style.color = 'var(--error-color)'; return;
+
+    if (!/^\d{8,12}$/.test(dni)) {
+      statusMsg.innerText = '⚠️ Error: El documento de identidad debe contener entre 8 y 12 números.';
+      statusMsg.style.color = 'var(--error-color)';
+      return;
     }
-    
+
+    if (diasVigencia < 1 || diasVigencia > 1000) {
+      statusMsg.innerText = '⚠️ Error: Los días de vigencia deben ser un número coherente mayor a 0.';
+      statusMsg.style.color = 'var(--error-color)';
+      return;
+    }
+
+    if (!compromiso) {
+      statusMsg.innerText = '⚠️ Error: Debe leer y aceptar el compromiso de uso marcando la casilla correspondiente.';
+      statusMsg.style.color = 'var(--error-color)';
+      return;
+    }
+
+    // --- SIMULACIÓN DE LLAMADA A API (BACKEND) ---
     const spinner = document.getElementById('spinnerForm');
     spinner.style.display = 'block';
-    statusMsg.innerText = 'Procesando solicitud con Active Directory MTC...'; statusMsg.style.color = 'var(--primary-color)';
-    
-    await new Promise(resolve => setTimeout(resolve, 1300));
-    
+    statusMsg.innerText = 'Conectando con Active Directory MTC...';
+    statusMsg.style.color = 'var(--primary-color)';
+
     try {
-      // Generar nombres de usuario segun reglas MTC
+      // Simulamos la latencia de red y procesamiento (1.5 segundos)
+      await new Promise(resolve => setTimeout(resolve, 1500));
+
+      // LÓGICA DE GENERACIÓN DE USUARIOS
+      // 1. Limpiar y procesar nombres (quitar acentos, convertir a minúsculas)
+      const cleanString = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      
       const nomArr = cleanString(nombres).split(' ');
       const apeArr = cleanString(apellidos).split(' ');
+      
       const primerNombre = nomArr[0];
       const apellidoPaterno = apeArr[0];
       const inicialMadre = apeArr[1] ? apeArr[1].charAt(0) : '';
+
+      // Crear propuestas de nombre de usuario institucional
       const opcionesUsuario = [
-        `${primerNombre.charAt(0)}${apellidoPaterno}`,   // ecarhuachin
-        `${primerNombre.charAt(0)}${apellidoPaterno}${inicialMadre}`, // ecarhuachins
-        `${primerNombre}.${apellidoPaterno}`             // edgar.carhuachin
-      ].filter(u => u.length >= 3);
-      
-      // Definir usuario principal (el más legible con punto si existe, sino el primero)
-      let usuarioDominio = opcionesUsuario.find(u => u.includes('.')) || opcionesUsuario[0];
-      if (!usuarioDominio) usuarioDominio = `${primerNombre}${apellidoPaterno}`.substring(0, 20);
-      
-      // Calcular fecha de caducidad
-      const [anio, mes, dia] = fechaInicio.split('-');
+        `${primerNombre.charAt(0)}${apellidoPaterno}`, // Ej: cquispe
+        `${primerNombre.charAt(0)}${apellidoPaterno}${inicialMadre}`, // Ej: cquisper
+        `${primerNombre}.${apellidoPaterno}` // Ej: carlos.quispe
+      ];
+
+      // 2. Calcular fecha de caducidad en el backend simulado
+      const [anio, mes, dia] = fechaInicio.split('-'); // Del input type="date"
       const fechaObj = new Date(`${anio}-${mes}-${dia}T00:00:00`);
-      if (fechaObj.getFullYear() < 2020) throw new Error("Fecha de inicio inválida.");
+      
+      // Validar que la fecha no sea el año 1900 por error
+      if (fechaObj.getFullYear() < 2020) {
+          throw new Error("La fecha de inicio ingresada no es válida.");
+      }
+
       fechaObj.setDate(fechaObj.getDate() + diasVigencia);
-      const fechaCaducidadFormateada = fechaObj.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' });
-      
-      // Contraseña robusta unificada (dominio y correo)
-      const numAleatorio = Math.floor(1000 + Math.random() * 9000);
-      const anioActual = new Date().getFullYear();
-      const contrasenaUnica = `Mtc${anioActual}_${numAleatorio}*`;
-      
-      // DOMAIN ACCOUNT y EMAIL INSTITUCIONAL
-      const correoInstitucional = `${usuarioDominio}@mtc.gob.pe`;
-      
-      // Construir preview con todos los datos requeridos por el usuario
-      const previewDiv = document.getElementById('cuentasPreview');
-      previewDiv.style.display = 'block';
-      previewDiv.innerHTML = `
-        <h4>✅ PROCESO EXITOSO — Credenciales Generadas</h4>
-        <div class="credencial-card">
-          <p><strong>🖥️ USUARIO DE DOMINIO (Active Directory):</strong> <span style="background:#eef2ff;padding:4px 12px;border-radius:30px;font-family:monospace;font-weight:700;">${usuarioDominio}</span></p>
-          <p><strong>📧 CUENTA DE CORREO INSTITUCIONAL (@mtc.gob.pe):</strong> <span style="background:#eef2ff;padding:4px 12px;border-radius:30px;font-family:monospace;">${correoInstitucional}</span></p>
-          <p><strong>🔐 CONTRASEÑA ÚNICA (Dominio + Correo):</strong> <span class="badge-pwd">${contrasenaUnica}</span><br><small style="color:#4b5563;">* Obligatorio cambiar en el primer inicio de sesión (tanto para acceso a dominio como para webmail).</small></p>
-          <p><strong>📅 FECHA DE CADUCIDAD DE LA CUENTA:</strong> <strong style="color: #004481;">${fechaCaducidadFormateada}</strong> (acceso revocado automáticamente al cumplirse el plazo)</p>
-          <p><strong>🏷️ TIPO DE CUENTA:</strong> Cuenta de usuario corporativo (Dominio MTC / Exchange Online)</p>
+      const opcionesFecha = { day: '2-digit', month: '2-digit', year: 'numeric' };
+      const fechaCaducidadFormateada = fechaObj.toLocaleDateString('es-PE', opcionesFecha);
+
+      // 3. Generar una contraseña temporal segura
+      const numAleatorio = Math.floor(1000 + Math.random() * 9000); // 4 dígitos
+      const contrasena = `Mtc${new Date().getFullYear()}.${numAleatorio}*`;
+
+      // --- PRESENTACIÓN DE RESULTADOS ---
+      const preview = document.getElementById('cuentasPreview');
+      preview.style.display = 'block';
+      preview.innerHTML = `
+        <h4>✅ Proceso Exitoso: Cuentas generadas lógicamente</h4>
+        <p style="margin-bottom: 10px;">La solicitud ha sido procesada por el sistema simulado. Estos son los datos resultantes:</p>
+        <div style="background: white; padding: 15px; border-radius: 8px; border-left: 4px solid var(--success-color);">
+          <strong>📅 Fecha calculada de Caducidad:</strong> ${fechaCaducidadFormateada} <br>
+          <strong>🔑 Contraseña Temporal Autogenerada:</strong> <span style="font-family: monospace; font-size: 1.1rem;">${contrasena}</span><br>
+          <small style="color: var(--text-muted);">* Se exigirá el cambio de contraseña en el primer inicio de sesión.</small>
         </div>
-        <p style="margin-top: 1rem; font-weight: 600;">📌 Nombres de usuario alternativos (ID MTC) disponibles / alias adicionales:</p>
-        ${opcionesUsuario.map(u => `<div class="cuenta-item">🔹 ${u}</div>`).join('')}
-        <div style="margin-top: 1.2rem; background: #d9eafb; padding: 0.8rem; border-radius: 16px; font-size: 0.85rem;">
-          ⚠️ La contraseña temporal otorgada aplica tanto para ingreso a estaciones de trabajo (dominio MTC) como para el buzón institucional ${correoInstitucional}.  
-          Se recomienda configurar la autenticación multifactor para servicios críticos.
-        </div>
+        <p style="margin-top: 15px; font-weight: 600;">👤 Propuestas de Nombre de Usuario (ID MTC):</p>
+        ${opcionesUsuario.map((u, i) => `<div class="cuenta-item">${i + 1}) ${u}</div>`).join('')}
       `;
       
-      statusMsg.innerText = '✅ Solicitud validada. Credenciales de dominio y correo generadas correctamente.';
+      statusMsg.innerText = '✅ Solicitud procesada y validada correctamente.';
       statusMsg.style.color = 'var(--success-color)';
-      previewDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      // Opcional: Hacer scroll hacia abajo para ver el resultado
+      preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
     } catch(e) {
-      statusMsg.innerText = '❌ Error interno: ' + e.message;
+      statusMsg.innerText = '❌ Error del sistema: ' + e.message;
       statusMsg.style.color = 'var(--error-color)';
     } finally {
       spinner.style.display = 'none';
     }
   });
-  
+
+  // 6. Funcionalidad del botón de limpieza
   document.getElementById('btnLimpiar').addEventListener('click', () => {
-    if (confirm('¿Borrar todos los datos del formulario? Esta acción es irreversible.')) {
+    if (confirm('¿Está seguro de que desea borrar todos los datos ingresados en el formulario? Esta acción no se puede deshacer.')) {
       document.getElementById('solicitudForm').reset();
+      
+      // Limpiar áreas dinámicas
       document.getElementById('adjuntoOSContainer').innerHTML = '';
       document.getElementById('adjuntoOSContainer').style.display = 'none';
       document.getElementById('cuentasPreview').style.display = 'none';
       document.getElementById('statusMessage').innerText = '';
+      
+      // Reiniciar Select de Oficinas
       document.getElementById('oficinaEspecifica').innerHTML = '<option value="" disabled selected>-- Primero seleccione una DG --</option>';
+      
+      // Volver arriba
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   });
 </script>
-</body>
-</html>
+</bod
+</html> 
