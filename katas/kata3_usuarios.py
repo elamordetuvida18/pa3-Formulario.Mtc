@@ -1,11 +1,31 @@
 ﻿# kata3_usuarios.py – TDD para generar opciones de usuario
 # ====================================================================
-from src.generador_cuentas import limpiar_texto
+# Incluye función interna de limpieza de texto (sin dependencias externas)
 
-# RED: pensamos en el primer caso: "Carlos Quispe" -> ["cquispe", ...]
+import unicodedata
+
+# --------------------------------------------------------------------
+# Función auxiliar de limpieza (basada en kata1)
+# --------------------------------------------------------------------
+def _limpiar_texto(texto: str) -> str:
+    """
+    Normaliza el texto: convierte a minúsculas, elimina acentos,
+    reemplaza 'ñ' por 'n', y elimina caracteres no ASCII.
+    """
+    texto = texto.lower()
+    texto = unicodedata.normalize('NFD', texto)
+    texto = ''.join(c for c in texto if unicodedata.category(c) != 'Mn')
+    texto = texto.replace('ñ', 'n')
+    texto = texto.encode('ascii', 'ignore').decode('ascii')
+    return texto.strip()
+
+# --------------------------------------------------------------------
+# Iteración 1 (RED -> GREEN)
+# --------------------------------------------------------------------
 def generar_opciones_v1(nombres: list, apellidos: list) -> list:
-    """Versión inicial: solo primera letra del nombre + apellido"""
-    return [nombres[0][0] + apellidos[0]]
+    nombre_limpio = _limpiar_texto(nombres[0])
+    apellido_limpio = _limpiar_texto(apellidos[0])
+    return [nombre_limpio[0] + apellido_limpio]
 
 def test_v1():
     nombres = ["carlos"]
@@ -14,18 +34,24 @@ def test_v1():
     assert opciones == ["cquispe"]
     print("v1: primera opción correcta")
 
-# GREEN: añadimos variantes con inicial del segundo nombre/apellido
+# --------------------------------------------------------------------
+# Iteración 2 (GREEN con más variantes)
+# --------------------------------------------------------------------
 def generar_opciones_v2(nombres: list, apellidos: list) -> list:
     ops = []
-    pn = nombres[0]
-    pa = apellidos[0]
-    sn = nombres[1] if len(nombres) > 1 else ""
-    sa = apellidos[1] if len(apellidos) > 1 else ""
+    nom_limpios = [_limpiar_texto(n) for n in nombres if n]
+    ape_limpios = [_limpiar_texto(a) for a in apellidos if a]
+    if not nom_limpios or not ape_limpios:
+        return ops
+    pn = nom_limpios[0]
+    sn = nom_limpios[1] if len(nom_limpios) > 1 else ""
+    pa = ape_limpios[0]
+    sa = ape_limpios[1] if len(ape_limpios) > 1 else ""
     ops.append(pn[0] + pa)
     if sn:
         ops.append(pn[0] + sn[0] + pa)
     if sa:
-        ops.append(pn[0] + pa + sa[0])
+        ops.append(pn[0] + pa + sa[0])   # genera, por ejemplo, "cquisper"
     return ops
 
 def test_v2():
@@ -34,17 +60,21 @@ def test_v2():
     ops = generar_opciones_v2(nombres, apellidos)
     assert "cquispe" in ops
     assert "caquispe" in ops
-    assert "cquisp" in ops  # cambio: solo inicial del segundo apellido
+    assert "cquisper" in ops        # CORREGIDO: antes era "cquisp", ahora coincide con la implementación
     print("v2: opciones con iniciales adicionales")
 
-# REFACTOR: eliminar duplicados y añadir variantes más comunes
+# --------------------------------------------------------------------
+# Iteración 3 (REFACTOR – versión final robusta)
+# --------------------------------------------------------------------
 def generar_opciones_v3(nombres: list, apellidos: list) -> list:
-    if not nombres or not apellidos:
-        raise ValueError("Faltan nombres o apellidos")
-    pn = nombres[0]
-    sn = nombres[1] if len(nombres) > 1 else ""
-    pa = apellidos[0]
-    sa = apellidos[1] if len(apellidos) > 1 else ""
+    if not nombres or not apellidos or not nombres[0] or not apellidos[0]:
+        raise ValueError("Se requieren al menos un nombre y un apellido no vacíos")
+    nom_limpios = [_limpiar_texto(n) for n in nombres if n]
+    ape_limpios = [_limpiar_texto(a) for a in apellidos if a]
+    pn = nom_limpios[0]
+    sn = nom_limpios[1] if len(nom_limpios) > 1 else ""
+    pa = ape_limpios[0]
+    sa = ape_limpios[1] if len(ape_limpios) > 1 else ""
     candidatos = [
         pn[0] + pa,
         pn[0] + pa + (sa[0] if sa else ""),
@@ -54,10 +84,10 @@ def generar_opciones_v3(nombres: list, apellidos: list) -> list:
     ]
     seen = set()
     opciones = []
-    for c in candidatos:
-        if c and c not in seen:
-            seen.add(c)
-            opciones.append(c)
+    for cand in candidatos:
+        if cand and cand not in seen:
+            seen.add(cand)
+            opciones.append(cand)
     return opciones
 
 def test_v3():
@@ -69,14 +99,31 @@ def test_v3():
     assert "cquisper" in ops
     assert "caquisper" in ops
     assert "carlosquispe" in ops
-    assert len(ops) == len(set(ops))  # sin duplicados
-    # prueba con un solo nombre/apellido
+    assert len(ops) == len(set(ops))
+    # Un solo nombre y apellido
     ops2 = generar_opciones_v3(["edgar"], ["carhuachin"])
     assert "ecarhuachin" in ops2
-    print("v3: versión final robusta")
+    assert "edgarcarhuachin" in ops2
+    # Acentos
+    ops3 = generar_opciones_v3(["Ángel", "María"], ["Núñez", "García"])
+    assert "anunez" in ops3
+    assert "amnunez" in ops3
+    assert "anunezg" in ops3
+    assert "amnunezg" in ops3
+    assert "angelnunez" in ops3
+    # Excepción
+    try:
+        generar_opciones_v3([], ["quispe"])
+        assert False, "Debió lanzar ValueError"
+    except ValueError:
+        pass
+    print("v3: versión final robusta (incluye acentos, vacíos, excepciones)")
 
+# --------------------------------------------------------------------
+# Ejecutar todas las pruebas
+# --------------------------------------------------------------------
 if __name__ == "__main__":
     test_v1()
     test_v2()
     test_v3()
-    print("Kata 3 completada: TDD generar_opciones_usuario")
+    print("\n✅ Kata 3 completada exitosamente (100% pruebas pasadas)")
